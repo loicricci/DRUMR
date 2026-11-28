@@ -1,86 +1,352 @@
 @import "tailwindcss";
 
+/*
+ * DrumR design tokens (FR-045). Source: brand/tokens.json, listed in brand/tokens.md.
+ * Components use the semantic utilities below (bg-background, text-accent, bg-gate-idea...).
+ * Raw hex values live only in this file.
+ */
+
+/* Light theme (default) */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f5f5f7;
+  --muted: #e8e8ed;
+  --foreground: #1d1d1f;
+  --muted-foreground: #6e6e73;
+  --border: #d2d2d7;
+  --primary: #006039;
+  --primary-hover: #00452a;
+  --primary-foreground: #ffffff;
+  --cta: #006039;
+  --cta-hover: #00452a;
+  --cta-foreground: #ffffff;
+  --cta-glow: transparent;
+  --accent: #006039;
+  --brand-soft: #e6f2eb;
+  --ring: #006039;
+  --gate-idea: #4f9f76;
+  --gate-psf: #1f7a4f;
+  --gate-pmf: #006039;
+  --gate-governance: #6e6e73;
+  --success: #006039;
+  --warning: #8a6d00;
+  --error: #d70015;
+  --info: #0066cc;
+  --glow: transparent;
+  --raise-shadow: 0 4px 24px rgb(0 0 0 / 0.08);
+}
+
+/*
+ * Night theme. Applied when the visitor picks Night, when the OS prefers dark
+ * and no choice is saved (UXD-01), and always inside dark panels (UXD-15).
+ */
+:root[data-theme="night"],
+.on-dark,
+.on-brand {
+  color-scheme: dark;
+  --background: #04140d;
+  --surface: #0a2318;
+  --muted: #0f2e20;
+  --foreground: #f5f5f7;
+  --muted-foreground: #a3b8ad;
+  --border: #1c3a2c;
+  --primary: #006039;
+  --primary-hover: #00452a;
+  --primary-foreground: #ffffff;
+  --cta: #5fd39a;
+  --cta-hover: #7ee0a8;
+  --cta-foreground: #04140d;
+  --cta-glow: rgb(95 211 154 / 0.28);
+  --accent: #5fd39a;
+  --brand-soft: #0f2e20;
+  --ring: #5fd39a;
+  --gate-idea: #457f61;
+  --gate-psf: #4fae7f;
+  --gate-pmf: #7ee0a8;
+  --gate-governance: #86868b;
+  --success: #5fd39a;
+  --warning: #ffd60a;
+  --error: #ff453a;
+  --info: #2997ff;
+  --glow: rgb(95 211 154 / 0.16);
+  --raise-shadow: 0 4px 24px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #04140d;
+    --surface: #0a2318;
+    --muted: #0f2e20;
+    --foreground: #f5f5f7;
+    --muted-foreground: #a3b8ad;
+    --border: #1c3a2c;
+    --primary: #006039;
+    --primary-hover: #00452a;
+    --primary-foreground: #ffffff;
+    --cta: #5fd39a;
+    --cta-hover: #7ee0a8;
+    --cta-foreground: #04140d;
+    --cta-glow: rgb(95 211 154 / 0.28);
+    --accent: #5fd39a;
+    --brand-soft: #0f2e20;
+    --ring: #5fd39a;
+    --gate-idea: #457f61;
+    --gate-psf: #4fae7f;
+    --gate-pmf: #7ee0a8;
+    --gate-governance: #86868b;
+    --success: #5fd39a;
+    --warning: #ffd60a;
+    --error: #ff453a;
+    --info: #2997ff;
+    --glow: rgb(95 211 154 / 0.16);
+    --raise-shadow: 0 4px 24px rgb(0 0 0 / 0.4);
+  }
+}
+
+/* Rolex green brand panel (Get started, glossary call to action). Same in both themes. */
+.on-brand {
+  --background: #006039;
+  --surface: #00452a;
+  --muted: #04140d;
+  --muted-foreground: #e6f2eb;
+  --border: rgb(255 255 255 / 0.28);
+  --accent: #7ee0a8;
+  --brand-soft: #00452a;
+  --ring: #ffffff;
+  --glow: transparent;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-glow: var(--cta-glow);
+  --color-accent: var(--accent);
+  --color-brand-soft: var(--brand-soft);
+  --color-ring: var(--ring);
+  --color-gate-idea: var(--gate-idea);
+  --color-gate-psf: var(--gate-psf);
+  --color-gate-pmf: var(--gate-pmf);
+  --color-gate-governance: var(--gate-governance);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-glow: var(--glow);
+
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", system-ui, sans-serif;
+  --font-brand: var(--font-hanken), var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow-raise: var(--raise-shadow);
+}
+
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #0a0a0a;
-  --color-muted: #f5f5f5;
-  --color-muted-foreground: #737373;
-  --color-border: #e5e5e5;
-  --color-input: #e5e5e5;
-  --color-ring: #0a0a0a;
-  --color-primary: #0a0a0a;
-  --color-primary-foreground: #fafafa;
-  --color-secondary: #f5f5f5;
-  --color-secondary-foreground: #0a0a0a;
-  --color-accent: #f5f5f5;
-  --color-accent-foreground: #0a0a0a;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #fafafa;
-  --color-card: #ffffff;
-  --color-card-foreground: #0a0a0a;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #0a0a0a;
-  --color-success: #22c55e;
-  --color-warning: #f59e0b;
-  --color-info: #3b82f6;
-  --color-landing-bg: #0c1512;
-  --color-landing-fg: #f4f3ef;
-  --color-landing-muted: #141f1a;
-  --color-landing-muted-fg: #9aa39c;
-  --color-landing-border: #243028;
-  --color-landing-accent: #7efcb8;
-  --color-landing-accent-soft: #1a2e24;
-  --color-landing-surface: #121c17;
-  --color-landing-ink: #08100d;
-  --color-landing-paper: #ece6d8;
-  --color-landing-paper-fg: #16201b;
-  --color-landing-paper-muted: #5a685d;
-  --color-landing-paper-border: #d6cdb9;
-  --color-landing-clay: #d98b5f;
-  --font-display: var(--font-newsreader), "Georgia", serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-brand: var(--font-hanken), system-ui, sans-serif;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  /* Type scale. 12px is the smallest size on the site (NFR-005). */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.34;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.43;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.47;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.38;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.14;
+  --text-2xl: 2.5rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 3.5rem;
+  --text-3xl--line-height: 1.07;
+  --text-4xl: 5rem;
+  --text-4xl--line-height: 1.05;
+  --text-stat: 4rem;
+  --text-stat--line-height: 1;
+  --text-mobile-display: 3rem;
+  --text-mobile-display--line-height: 1.05;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 980px;
+
+  /* Layout */
+  --container-page: 70rem;
+  --container-text: 43.25rem;
+  --spacing-header: 3.25rem;
+
+  /* Motion (NFR-006: 400ms at most) */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-grow: grow var(--duration-slow) var(--ease-out) both;
+  --animate-pop: pop var(--duration-base) var(--ease-out) both;
+
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+    -webkit-text-size-adjust: 100%;
   }
+
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.47;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* One focus style everywhere: 2px ring in the accent colour, offset 2px (NFR-008). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-@layer utilities {
-  .font-display {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-variation-settings: "opsz" 72;
+@layer components {
+  /* Scopes that pin the Night or brand tokens need their own text and ground. */
+  .on-dark,
+  .on-brand {
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
-  .font-brand {
-    font-family: var(--font-brand);
+  /* Soft green light behind visuals on dark panels only (UXD-18). */
+  .panel-glow {
+    background-image: radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      var(--glow),
+      transparent 70%
+    );
   }
 
-  /* Editorial serif emphasis — Anthropic-style italic accent within headings */
-  .serif-em {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 400;
+  /* Theme-specific imagery (UXD-02): light renders on Light, dark renders on Night. */
+  .night-only {
+    display: none;
+  }
+  :root[data-theme="night"] .light-only {
+    display: none;
+  }
+  :root[data-theme="night"] .night-only {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .light-only {
+      display: none;
+    }
+    :root:not([data-theme="light"]) .night-only {
+      display: block;
+    }
   }
 
-  .landing-grain {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  /* Score dial arc: full at rest, swept in once when revealed (UXD-17 M3). */
+  .dial-arc {
+    stroke-dasharray: var(--dial-length) 1000;
+  }
+}
+
+/*
+ * Motion (UXD-17). It only runs when the visitor has not asked for reduced motion
+ * and the reveal observer is running (the "reveal-ready" class on <html>, set by
+ * components/site/reveal-observer.tsx). The final state is always in the page.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+    transition-delay: calc(var(--reveal-index, 0) * 60ms);
+  }
+  .reveal-ready [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
   }
 
-  .landing-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--color-landing-border) 40%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-landing-border) 40%, transparent) 1px, transparent 1px);
-    background-size: 64px 64px;
+  .reveal-ready [data-reveal] .dial-arc {
+    stroke-dasharray: 0 1000;
+    transition: stroke-dasharray var(--duration-slow) var(--ease-out);
+  }
+  .reveal-ready [data-reveal].is-in .dial-arc {
+    stroke-dasharray: var(--dial-length) 1000;
+  }
+
+  .lift {
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+  .lift:hover {
+    transform: translateY(-1px);
+  }
+  .lift-tile:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

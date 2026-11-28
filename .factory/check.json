@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-28T10:33:02.886Z",
+  "passed": true,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "contrast",
+      "message": "dark: Primary (UI element / large text) on background is 2.46:1 (needs 3:1)"
+    }
+  ],
+  "counts": {
+    "fr": 48,
+    "nfr": 18,
+    "flows": 12,
+    "screens": 8,
+    "decisions": 43,
+    "proposals": 0,
+    "uncitedProposals": 0
+  }
+}

@@ -4,14 +4,12 @@
     {
       "name": "Next.js Web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@drumr/web", "dev"],
-      "port": 3000
-    },
-    {
-      "name": "Agent Worker",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@drumr/agent", "dev"],
-      "port": 0
+      "runtimeArgs": [
+        "--filter",
+        "@drumr/web",
+        "dev"
+      ],
+      "port": 3002
     }
   ]
 }

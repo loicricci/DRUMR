@@ -1,0 +1,432 @@
+[
+  {
+    "stage": "discover",
+    "question": "1. What counts as 'the app' today?",
+    "answer": "Static website only (working tree)",
+    "recommended": "Yes: baseline = static website only, as in the working tree. The deleted SaaS app is out of scope.",
+    "acceptedRecommendation": false,
+    "id": "D-001",
+    "at": "2026-11-27T21:43:00.043Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "discover",
+    "question": "2. Legal pages mention a waitlist and accounts",
+    "answer": "Record as a known gap (stale copy)",
+    "recommended": "Yes: record it as a known gap. The pages render as they are today, but their claims don't match the product.",
+    "acceptedRecommendation": false,
+    "id": "D-002",
+    "at": "2026-11-27T21:43:00.043Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "How deep should the design review go?",
+    "answer": "(c) Full redesign / rebrand",
+    "recommended": "Yes: (b) Refresh. Keep the dark forest editorial identity, rework weak layouts and components, and fix all known design gaps.",
+    "acceptedRecommendation": false,
+    "id": "D-003",
+    "at": "2026-11-27T21:52:57.137Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "What is the main problem you want solved?",
+    "answer": "Clarity & conversion first",
+    "recommended": "Yes: the main problem is clarity and conversion (understand DrumR fast, then click through to a kit). Generic look, inconsistency and mobile/accessibility are supporting problems.",
+    "acceptedRecommendation": false,
+    "id": "D-004",
+    "at": "2026-11-27T21:52:57.137Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Which pages are in scope?",
+    "answer": "All pages and states",
+    "recommended": "Yes: all pages and system states, with one shared header, footer and visual system.",
+    "acceptedRecommendation": false,
+    "id": "D-005",
+    "at": "2026-11-27T21:52:57.137Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Can the review change content and structure, not just visuals?",
+    "answer": "Yes, content and structure too",
+    "recommended": "Yes: the review may remove, merge, reorder or rewrite sections and copy so they match what the kits really do.",
+    "acceptedRecommendation": false,
+    "id": "D-006",
+    "at": "2026-11-27T21:52:57.137Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Accessibility and mobile target",
+    "answer": "Yes: WCAG 2.2 AA, mobile menu, no hover-only content, prefers-reduced-motion respected, no text under 12 px.",
+    "recommended": "Yes: WCAG 2.2 AA, mobile menu, no hover-only content, prefers-reduced-motion respected, no text under 12 px.",
+    "acceptedRecommendation": true,
+    "id": "D-007",
+    "at": "2026-11-27T21:52:57.137Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Audience and conversion stay the same?",
+    "answer": "Yes: same audience and the same single conversion (click to a GitHub kit repo). No forms, accounts or analytics are added.",
+    "recommended": "Yes: same audience and the same single conversion (click to a GitHub kit repo). No forms, accounts or analytics are added.",
+    "acceptedRecommendation": true,
+    "id": "D-008",
+    "at": "2026-11-27T21:52:57.137Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Keep the name, redraw the logo?",
+    "answer": "Yes: keep the name DrumR and the Perceptron Labs credit. Design a new logo mark, wordmark and favicon.",
+    "recommended": "Yes: keep the name DrumR and the Perceptron Labs credit. Design a new logo mark, wordmark and favicon.",
+    "acceptedRecommendation": true,
+    "id": "D-009",
+    "at": "2026-11-27T21:55:57.247Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Brand personality",
+    "answer": "Yes: (a) Precise & technical, with a human, readable voice. It fits Claude Code users and a GitHub conversion.",
+    "recommended": "Yes: (a) Precise & technical, with a human, readable voice. It fits Claude Code users and a GitHub conversion.",
+    "acceptedRecommendation": true,
+    "id": "D-010",
+    "at": "2026-11-27T21:55:57.247Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Light or dark?",
+    "answer": "Yes: light only. It reads better for long explanations and clearly breaks from the current dark look. Dark mode can come later.",
+    "recommended": "Yes: light only. It reads better for long explanations and clearly breaks from the current dark look. Dark mode can come later.",
+    "acceptedRecommendation": true,
+    "id": "D-011",
+    "at": "2026-11-27T21:55:57.247Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Imagery",
+    "answer": "Yes: no AI-generated or stock imagery. Use real kit outputs (terminal, sample report, scores) plus custom brand diagrams.",
+    "recommended": "Yes: no AI-generated or stock imagery. Use real kit outputs (terminal, sample report, scores) plus custom brand diagrams.",
+    "acceptedRecommendation": true,
+    "id": "D-012",
+    "at": "2026-11-27T21:55:57.247Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "New home page structure",
+    "answer": "Yes: adopt this structure. Remove the integrations bar and the platform section, and fold the method into 'How it works'.",
+    "recommended": "Yes: adopt this structure. Remove the integrations bar and the platform section, and fold the method into 'How it works'.",
+    "acceptedRecommendation": true,
+    "id": "D-013",
+    "at": "2026-11-27T21:55:57.247Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Fix the stale legal copy?",
+    "answer": "Yes: rewrite Privacy and Terms to match the static site, with a new 'Last updated' date.",
+    "recommended": "Yes: rewrite Privacy and Terms to match the static site, with a new 'Last updated' date.",
+    "acceptedRecommendation": true,
+    "id": "D-014",
+    "at": "2026-11-27T21:55:57.247Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "What happens to the glossary page?",
+    "answer": "Yes: keep it as a separate, redesigned page, linked from 'How it works' and the FAQ. Keep the /glossary URL working.",
+    "recommended": "Yes: keep it as a separate, redesigned page, linked from 'How it works' and the FAQ. Keep the /glossary URL working.",
+    "acceptedRecommendation": true,
+    "id": "D-015",
+    "at": "2026-11-27T21:56:55.880Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Motion in the hero diagram",
+    "answer": "Yes: static and readable by default, subtle motion only, no auto-cycle, and no motion with prefers-reduced-motion.",
+    "recommended": "Yes: static and readable by default, subtle motion only, no auto-cycle, and no motion with prefers-reduced-motion.",
+    "acceptedRecommendation": true,
+    "id": "D-016",
+    "at": "2026-11-27T21:56:55.880Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Where does the real sample output come from?",
+    "answer": "Yes: you provide one real Ideation Kit run; the site renders it as HTML/SVG (crisp, accessible, selectable text).",
+    "recommended": "Yes: you provide one real Ideation Kit run; the site renders it as HTML/SVG (crisp, accessible, selectable text).",
+    "acceptedRecommendation": true,
+    "id": "D-017",
+    "at": "2026-11-27T21:56:55.880Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "How do we know the redesign worked?",
+    "answer": "Yes: 5-second test (4 of 5 understand), +30 % GitHub referrals over 30 days, Lighthouse accessibility ≥ 95 and performance ≥ 90 on mobile.",
+    "recommended": "Yes: 5-second test (4 of 5 understand), +30 % GitHub referrals over 30 days, Lighthouse accessibility ≥ 95 and performance ≥ 90 on mobile.",
+    "acceptedRecommendation": true,
+    "id": "D-018",
+    "at": "2026-11-27T21:56:55.880Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Deadline and rollout",
+    "answer": "Yes: one single release that replaces the whole site, no hard deadline.",
+    "recommended": "Yes: one single release that replaces the whole site, no hard deadline.",
+    "acceptedRecommendation": true,
+    "id": "D-019",
+    "at": "2026-11-27T21:56:55.880Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "PMF Kit 'Coming soon'",
+    "answer": "Yes: show the PMF Kit as 'Coming soon' with no repo link until it ships.",
+    "recommended": "Yes: show the PMF Kit as 'Coming soon' with no repo link until it ships.",
+    "acceptedRecommendation": true,
+    "id": "D-020",
+    "at": "2026-11-27T21:56:55.880Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Colour constraints for the new palette",
+    "answer": "Yes: off-white/ink base, one accent, one token colour per gate, AA contrast, mint not required.",
+    "recommended": "Yes: off-white/ink base, one accent, one token colour per gate, AA contrast, mint not required.",
+    "acceptedRecommendation": true,
+    "id": "D-021",
+    "at": "2026-11-27T21:58:34.762Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Social sharing and SEO basics",
+    "answer": "Yes: include a branded share image per page, a sitemap and a robots file.",
+    "recommended": "Yes: include a branded share image per page, a sitemap and a robots file.",
+    "acceptedRecommendation": true,
+    "id": "D-022",
+    "at": "2026-11-27T21:58:34.762Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "grill",
+    "question": "Brand deliverables",
+    "answer": "Yes: a short brand guide plus a design-token list, reusable by the kits' READMEs.",
+    "recommended": "Yes: a short brand guide plus a design-token list, reusable by the kits' READMEs.",
+    "acceptedRecommendation": true,
+    "id": "D-023",
+    "at": "2026-11-27T21:58:34.762Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "spec",
+    "question": "1. Where does the gates diagram go?",
+    "answer": "A) Diagram in the hero, gate details in How it works. Visitors see the method at first glance, and there is still only one diagram to keep accurate.",
+    "recommended": "A) Diagram in the hero, gate details in How it works. Visitors see the method at first glance, and there is still only one diagram to keep accurate.",
+    "acceptedRecommendation": true,
+    "id": "D-024",
+    "at": "2026-11-27T22:06:42.200Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "spec",
+    "question": "2. What command does the hero show?",
+    "answer": "A) Install step + /ideate, both copied word for word from the Ideation Kit README, each with a Copy button.",
+    "recommended": "A) Install step + /ideate, both copied word for word from the Ideation Kit README, each with a Copy button.",
+    "acceptedRecommendation": true,
+    "id": "D-025",
+    "at": "2026-11-27T22:06:42.201Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "spec",
+    "question": "3. How are the 12 agents shown?",
+    "answer": "A) All 12 visible at once, grouped by gate. Nothing is hidden, it works without JavaScript, and an innovation lead can scan the whole system.",
+    "recommended": "A) All 12 visible at once, grouped by gate. Nothing is hidden, it works without JavaScript, and an innovation lead can scan the whole system.",
+    "acceptedRecommendation": true,
+    "id": "D-026",
+    "at": "2026-11-27T22:06:42.201Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "spec",
+    "question": "4. Where do the brand guide and token list live?",
+    "answer": "A) Markdown files in the brand/ folder of this repository, with the logo files. Easy to copy into the kits' READMEs and adds no page to the site.",
+    "recommended": "A) Markdown files in the brand/ folder of this repository, with the logo files. Easy to copy into the kits' READMEs and adds no page to the site.",
+    "acceptedRecommendation": true,
+    "id": "D-027",
+    "at": "2026-11-27T22:06:42.201Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "brand",
+    "question": "1. Night (dark) theme",
+    "answer": "(b) Ship Light + Night now (overrides D-011)",
+    "recommended": "Yes: (a) Light only for this release (D-011 stays). The Night values are recorded in tokens.json under color-dark for later, with darkMode=false.",
+    "acceptedRecommendation": false,
+    "id": "D-028",
+    "at": "2026-11-27T22:17:44.758Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "brand",
+    "question": "2. AI-generated imagery",
+    "answer": "(b) Use the images on the site (overrides D-012)",
+    "recommended": "Yes: (a) Keep D-012. The images are an art-direction reference only and are not shipped on the site.",
+    "acceptedRecommendation": false,
+    "id": "D-029",
+    "at": "2026-11-27T22:17:44.758Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "1. Open the design document",
+    "answer": "done",
+    "recommended": "done",
+    "acceptedRecommendation": true,
+    "id": "D-030",
+    "at": "2026-11-27T22:20:24.215Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "2. How does a visitor get the Night theme? (D-028 vs FR-007)",
+    "answer": "(a) OS preference + switch",
+    "recommended": "(a) OS preference + switch",
+    "acceptedRecommendation": true,
+    "id": "D-031",
+    "at": "2026-11-27T22:20:24.215Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "3. Where do the brand images go? (D-029 vs FR-016, NFR-017)",
+    "answer": "Yes, as proposed",
+    "recommended": "Yes, as proposed",
+    "acceptedRecommendation": true,
+    "id": "D-032",
+    "at": "2026-11-27T22:20:24.215Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "Save the document as ux/design.pen",
+    "answer": "done",
+    "recommended": "done",
+    "acceptedRecommendation": true,
+    "id": "D-033",
+    "at": "2026-11-27T22:21:15.109Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "Rename the exports",
+    "answer": "done",
+    "recommended": "done",
+    "acceptedRecommendation": true,
+    "id": "D-034",
+    "at": "2026-11-28T10:00:43.209Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "1. Overall direction: \"Deep green, alive\"",
+    "answer": "Yes, go with this direction",
+    "recommended": "Yes, go with this direction",
+    "acceptedRecommendation": true,
+    "id": "D-035",
+    "at": "2026-11-28T10:05:56.119Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "2. Brand render in the hero",
+    "answer": "Yes, use hero-orbit in the hero",
+    "recommended": "Yes, use hero-orbit in the hero",
+    "acceptedRecommendation": true,
+    "id": "D-036",
+    "at": "2026-11-28T10:05:56.119Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "3. Motion",
+    "answer": "Yes, add this motion",
+    "recommended": "Yes, add this motion",
+    "acceptedRecommendation": true,
+    "id": "D-037",
+    "at": "2026-11-28T10:05:56.119Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "4. Depth on dark panels",
+    "answer": "Yes, allow the glow on dark panels",
+    "recommended": "Yes, allow the glow on dark panels",
+    "acceptedRecommendation": true,
+    "id": "D-038",
+    "at": "2026-11-28T10:05:56.119Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "5. Order of delivery",
+    "answer": "Yes, all screens in this order",
+    "recommended": "Yes, all screens in this order",
+    "acceptedRecommendation": true,
+    "id": "D-039",
+    "at": "2026-11-28T10:05:56.119Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "1. Rename the exports",
+    "answer": "done",
+    "recommended": "done",
+    "acceptedRecommendation": true,
+    "id": "D-040",
+    "at": "2026-11-28T10:25:46.208Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "1. Keep the photo despite D-012?",
+    "answer": "Yes, keep this one photo as an exception",
+    "recommended": "Yes, keep this one photo as an exception",
+    "acceptedRecommendation": true,
+    "id": "D-041",
+    "at": "2026-11-28T10:30:05.683Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "2. Where on the Home page?",
+    "answer": "A) What you get, under the sample run",
+    "recommended": "A) What you get, under the sample run",
+    "acceptedRecommendation": true,
+    "id": "D-042",
+    "at": "2026-11-28T10:30:05.683Z",
+    "feature": "specs/002-drumr"
+  },
+  {
+    "stage": "ux",
+    "question": "3. Garbled text in the photo",
+    "answer": "Yes, add it as a release blocker",
+    "recommended": "Yes, add it as a release blocker",
+    "acceptedRecommendation": true,
+    "id": "D-043",
+    "at": "2026-11-28T10:30:05.683Z",
+    "feature": "specs/002-drumr"
+  }
+]

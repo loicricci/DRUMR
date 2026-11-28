@@ -1,0 +1,155 @@
+{
+  "componentLibrary": "shadcn/ui",
+  "file": "ux/design.pen",
+  "revision": {
+    "version": 4,
+    "date": "2026-11-28",
+    "reason": "Coherence check: NFR-014 (Compatibility) rewritten in specs/002-drumr/spec.md with measurable criteria (100 % of US-1 to US-12 acceptance scenarios, 12 browser versions, pass/fail per version). Spec-only fix: no frame, flow or state changes, so design.pen content and the PNG exports are unchanged.",
+    "decisions": [],
+    "specSections": ["NFR-014"],
+    "previous": [
+      {
+        "version": 3,
+        "reason": "UX review: add the report-drumr-v2 photo to the Home page. Placed as a photo band under the sample run in \"What you get\" (S-01 default and night).",
+        "decisions": ["D-041", "D-042", "D-043"],
+        "specSections": ["UXD-23", "UXD-24"]
+      },
+      {
+        "version": 2,
+        "reason": "UX review: the first design was flat and not engaging. Redesign \"Deep green, alive\".",
+        "decisions": ["D-035", "D-036", "D-037", "D-038", "D-039"],
+        "specSections": ["UXD-15", "UXD-16", "UXD-17", "UXD-18", "UXD-19", "UXD-20", "UXD-21", "UXD-22"]
+      }
+    ]
+  },
+  "themes": { "axis": "mode", "values": ["light", "night"], "source": "brand/tokens.json (color, color-dark); D-028, D-031. Dark panels pin mode=night in both themes (UXD-15)." },
+  "variables": "Named exactly like the token paths of brand/tokens.json: color.*, font.*, font-size.*, radius.*, spacing.*. font.mono uses JetBrains Mono as the canvas stand-in for ui-monospace / SF Mono / Menlo.",
+  "components": [
+    "Button/default", "Button/default · sm", "Button/default · on-dark", "Button/outline", "Button/link", "Button/ghost · icon",
+    "Badge/default", "Badge/secondary", "Toggle Group · theme", "Logo",
+    "Navigation Menu · site header", "Footer · site footer", "Command Step", "Accordion/item",
+    "Card · agent", "Card · gate", "Kit row", "Kit tile", "Agent item", "Score dial",
+    "Flow/entry", "Flow/step", "Flow/decision", "Flow/exit"
+  ],
+  "componentsExport": "ux/exports/components.png",
+  "componentsExportV2": "ux/exports/components-v2.png",
+  "motionSpec": "Frame \"Row · motion spec (D-037)\" in \"Components · shadcn/ui · engaging v2\"; summarised in spec UXD-17.",
+  "notes": [
+    "pen.dev names exported files after node ids. Run ux/exports/rename-exports.ps1 once to give them the <frame-id>.png names used below.",
+    "As-is frames reproduce today's UI from apps/web and use the legacy hex values on purpose; every new frame uses only brand variables.",
+    "No screen has empty or no-permission states: the site has no data lists, accounts or roles (specs/001-baseline). Error and loading are covered by S-06 and S-07.",
+    "The terminal transcript, report and scores in S-01 are illustrative. They must be replaced by the user's real, anonymised Ideation Kit run before release (D-017, D-006).",
+    "The hero install step text is a stand-in. It must be copied word for word from the Ideation Kit README (D-025).",
+    "Kit tile purpose lines are new copy and must pass the NFR-016 honesty review (UXD-21).",
+    "Flows F-01 to F-12 are unchanged by the redesign: the journeys, steps and decisions stay the same; only the screens changed.",
+    "Revision 3: S-01 default and night were re-exported as o95QpA.png and kqNgP.png. Run ux/exports/rename-exports.ps1 to replace the older S-01-default.png and S-01-night.png.",
+    "The report photo (report-drumr-v2.jpg) is AI-generated and shows garbled text. It is a release blocker: replace it with a clean version before launch (D-043, UXD-24)."
+  ],
+  "flows": [
+    { "id": "F-01", "name": "Understand DrumR in seconds", "story": "US-1", "frs": ["FR-012", "FR-013", "FR-014", "FR-015", "FR-016", "FR-017"], "file": "ux/design.pen", "export": "ux/exports/F-01.png" },
+    { "id": "F-02", "name": "Grasp the method from one diagram", "story": "US-2", "frs": ["FR-017", "FR-018", "FR-019", "FR-020"], "file": "ux/design.pen", "export": "ux/exports/F-02.png" },
+    { "id": "F-03", "name": "Open the right kit repo in one click", "story": "US-3", "frs": ["FR-002", "FR-013", "FR-028", "FR-029", "FR-030", "FR-037", "FR-041"], "file": "ux/design.pen", "export": "ux/exports/F-03.png" },
+    { "id": "F-04", "name": "Use the site on a phone or with a keyboard", "story": "US-4", "frs": ["FR-003", "FR-005"], "file": "ux/design.pen", "export": "ux/exports/F-04.png" },
+    { "id": "F-05", "name": "Trust the kits through a real sample", "story": "US-5", "frs": ["FR-021", "FR-022", "FR-023", "FR-024"], "file": "ux/design.pen", "export": "ux/exports/F-05.png" },
+    { "id": "F-06", "name": "Browse the 12 agents by gate", "story": "US-6", "frs": ["FR-025", "FR-026", "FR-027"], "file": "ux/design.pen", "export": "ux/exports/F-06.png" },
+    { "id": "F-07", "name": "Get objections answered in the FAQ", "story": "US-7", "frs": ["FR-031", "FR-032"], "file": "ux/design.pen", "export": "ux/exports/F-07.png" },
+    { "id": "F-08", "name": "Learn the method on The three gates", "story": "US-8", "frs": ["FR-035", "FR-036", "FR-037"], "file": "ux/design.pen", "export": "ux/exports/F-08.png" },
+    { "id": "F-09", "name": "Feel one consistent brand on every state", "story": "US-9", "frs": ["FR-001", "FR-004", "FR-041", "FR-042", "FR-043"], "file": "ux/design.pen", "export": "ux/exports/F-09.png" },
+    { "id": "F-10", "name": "Read legal pages that match the site", "story": "US-10", "frs": ["FR-038", "FR-039", "FR-040"], "file": "ux/design.pen", "export": "ux/exports/F-10.png" },
+    { "id": "F-11", "name": "Share a link with a branded preview", "story": "US-11", "frs": ["FR-008", "FR-009"], "file": "ux/design.pen", "export": "ux/exports/F-11.png" },
+    { "id": "F-12", "name": "Reuse the brand in the kits", "story": "US-12", "frs": ["FR-046"], "file": "ux/design.pen", "export": "ux/exports/F-12.png" }
+  ],
+  "screens": [
+    {
+      "id": "S-01", "name": "Home", "route": "/",
+      "frs": ["FR-001", "FR-002", "FR-004", "FR-005", "FR-006", "FR-007", "FR-008", "FR-012", "FR-013", "FR-014", "FR-015", "FR-016", "FR-017", "FR-018", "FR-019", "FR-020", "FR-021", "FR-022", "FR-023", "FR-024", "FR-025", "FR-026", "FR-027", "FR-028", "FR-029", "FR-030", "FR-031", "FR-032", "FR-033", "FR-034", "FR-036"],
+      "states": ["as-is", "default", "night", "copied", "keyboard-focus"],
+      "file": "ux/design.pen",
+      "components": ["Navigation Menu", "Toggle Group", "Button", "Button/default · on-dark", "Badge", "Card", "Kit tile", "Agent item", "Score dial", "Accordion", "Footer"],
+      "sections": ["Hero (dark panel)", "How it works (light)", "What you get (dark panel), with the report photo band under the sample run (UXD-23)", "The agents (light)", "Get started (Rolex green panel)", "FAQ (light)", "Closing CTA + footer (dark panel)"],
+      "images": [
+        { "file": "apps/web/public/sections/report-drumr-v2.jpg", "where": "What you get › Report photo band", "alt": "", "decisions": ["D-041", "D-042", "D-043"], "status": "release blocker: replace with a clean version before launch" }
+      ],
+      "change": "changed",
+      "exports": {
+        "as-is": "ux/exports/S-01-as-is.png",
+        "default": "ux/exports/S-01-default.png",
+        "night": "ux/exports/S-01-night.png",
+        "copied": "ux/exports/S-01-copied.png",
+        "keyboard-focus": "ux/exports/S-01-keyboard-focus.png"
+      }
+    },
+    {
+      "id": "S-02", "name": "Mobile home and menu (360 px)", "route": "/ (and every page header below 768 px)",
+      "frs": ["FR-002", "FR-003", "FR-005", "FR-012", "FR-013", "FR-014", "FR-017"],
+      "states": ["default", "menu-open"],
+      "file": "ux/design.pen",
+      "components": ["Button", "Button/default · on-dark", "Sheet", "Toggle Group", "Command Step"],
+      "change": "new",
+      "exports": { "default": "ux/exports/S-02-default.png", "menu-open": "ux/exports/S-02-menu-open.png" }
+    },
+    {
+      "id": "S-03", "name": "The three gates", "route": "/glossary",
+      "frs": ["FR-001", "FR-035", "FR-036", "FR-037"],
+      "states": ["as-is", "default"],
+      "file": "ux/design.pen",
+      "components": ["Navigation Menu", "Badge", "Button", "Footer"],
+      "change": "changed",
+      "exports": { "as-is": "ux/exports/S-03-as-is.png", "default": "ux/exports/S-03-default.png" }
+    },
+    {
+      "id": "S-04", "name": "Legal pages", "route": "/privacy, /terms (shared layout)",
+      "frs": ["FR-001", "FR-038", "FR-039", "FR-040"],
+      "states": ["as-is", "default"],
+      "file": "ux/design.pen",
+      "components": ["Navigation Menu", "Card", "Footer"],
+      "change": "changed",
+      "exports": { "as-is": "ux/exports/S-04-as-is.png", "default": "ux/exports/S-04-default.png" }
+    },
+    {
+      "id": "S-05", "name": "Not found (404)", "route": "any unknown URL",
+      "frs": ["FR-001", "FR-041"],
+      "states": ["as-is", "default"],
+      "file": "ux/design.pen",
+      "components": ["Navigation Menu", "Button", "Button/default · on-dark", "Footer"],
+      "change": "changed",
+      "exports": { "as-is": "ux/exports/S-05-as-is.png", "default": "ux/exports/S-05-default.png" }
+    },
+    {
+      "id": "S-06", "name": "Error state", "route": "runtime error boundary",
+      "frs": ["FR-001", "FR-042"],
+      "states": ["as-is", "default"],
+      "file": "ux/design.pen",
+      "components": ["Navigation Menu", "Button", "Button/default · on-dark", "Footer"],
+      "change": "changed",
+      "exports": { "as-is": "ux/exports/S-06-as-is.png", "default": "ux/exports/S-06-default.png" }
+    },
+    {
+      "id": "S-07", "name": "Loading state", "route": "route loading",
+      "frs": ["FR-001", "FR-043"],
+      "states": ["as-is", "default"],
+      "file": "ux/design.pen",
+      "components": ["Navigation Menu", "Spinner (composed)", "Footer"],
+      "change": "changed",
+      "exports": { "as-is": "ux/exports/S-07-as-is.png", "default": "ux/exports/S-07-default.png" }
+    },
+    {
+      "id": "S-08", "name": "Share images (1200 × 630)", "route": "Open Graph / Twitter image per page",
+      "frs": ["FR-008", "FR-009"],
+      "states": ["home", "glossary", "privacy", "terms"],
+      "file": "ux/design.pen",
+      "components": ["Logo"],
+      "change": "new",
+      "exports": {
+        "home": "ux/exports/S-08-home.png",
+        "glossary": "ux/exports/S-08-glossary.png",
+        "privacy": "ux/exports/S-08-privacy.png",
+        "terms": "ux/exports/S-08-terms.png"
+      }
+    }
+  ],
+  "coverage": {
+    "uiFrs": "FR-001 to FR-009, FR-012 to FR-043 (every FR not tagged [no-ui])",
+    "noUiFrs": ["FR-010", "FR-011", "FR-044", "FR-045", "FR-046", "FR-047", "FR-048"]
+  }
+}

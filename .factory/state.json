@@ -1,0 +1,92 @@
+{
+  "id": "drumr",
+  "name": "DrumR",
+  "idea": "I want to review the design of the app",
+  "createdAt": "2026-11-27T21:39:32.990Z",
+  "mode": "baseline",
+  "repoPath": "C:\\Users\\Loic\\Desktop\\DrumR",
+  "featureDir": "specs/002-drumr",
+  "baselineDir": "specs/001-baseline",
+  "existingSpecs": [],
+  "stages": {
+    "discover": {
+      "status": "approved",
+      "updatedAt": "2026-11-27T21:47:28.709Z",
+      "runs": 1,
+      "notes": [
+        "I've written the as-is baseline for DrumR, ready for Checkpoint 0: \"Is this what your product does today?\" I didn't change any code.\n\n**Scope.** On your answer (D-001), the baseline covers only the static website: `/`, `/glossary`, `/privacy`, `/terms`, plus the 404, error and loading states. The old SaaS app that is staged for deletion is left out.\n\n**What I wrote:**\n- **`.factory/context.md`**: what the product is, the tech stack (Next.js 15, React 19, Tailwind v4), where things live in the repo, each screen and its file, and the current visual identity. That covers the dark green-and-mint colour tokens, the cream \"paper\" sections, the per-stage colours and the three fonts (Newsreader, Inter, Hanken Grotesk).\n- **`.specify/memory/constitution.md`** (v1.0.0): six principles, each marked \"(observed)\":\n  - the site stays static, with no accounts\n  - page copy lives in data arrays in the code\n  - styling uses the theme tokens, in the editorial dark look\n  - pages render on the server, with minimal JavaScript in the browser\n  - the presentation is accessible and its claims are accurate\n  - copy is plain, with no em dashes\n\n  The template script couldn't run in this session, but no custom templates exist, so I used the default template directly.\n- **`specs/001-baseline/spec.md`**: 5 user stories, 40 functional requirements (2 of them have no screen) and 7 non-functional requirements.\n\n**Main gaps** (17 are listed in the spec):\n1. The 404 page's \"Back to dashboard\" button goes to ",
+        "Agent cost: $1.57"
+      ]
+    },
+    "review": {
+      "status": "skipped",
+      "updatedAt": "2026-11-27T21:51:04.889Z",
+      "runs": 1,
+      "notes": [
+        "Review skipped: the grill starts from the request text only."
+      ]
+    },
+    "grill": {
+      "status": "approved",
+      "updatedAt": "2026-11-27T22:00:51.404Z",
+      "runs": 1,
+      "notes": [
+        "I've written the brief to `specs/002-drumr/brief.md` after 21 questions (decisions D-003 to D-023). It defines a full rebrand of the DrumR website that keeps the DrumR name, with a new logo, a light-only \"precise & technical\" style, no AI or stock imagery, and all pages and states in scope.\n\n1. **What changes:** the home page becomes six sections (hero, how it works, what you get, the agents, get started, FAQ). The integrations bar, the platform section and the method section are removed. The site will meet WCAG 2.2 AA, Privacy and Terms are rewritten to match the static site, and the PMF Kit shows \"Coming soon\" with no repo link.\n2. **Success and rollout:** at least 4 of 5 testers should understand DrumR in a 5-second test. Visits to the kit repos from the site should rise by 30% over 30 days, with Lighthouse scores of at least 95 for accessibility and 90 for performance on mobile. The new site replaces the old one in a single release, with no deadline.\n3. **Before the build:** you need to provide one real, anonymised Ideation Kit run for the \"What you get\" section. GitHub only keeps 14 days of traffic, so take two snapshots at least 14 days apart before launch, or the 30% target can't be measured. Several minor points are listed as assumptions in the brief for you to check.",
+        "Agent cost: $0.80"
+      ]
+    },
+    "spec": {
+      "status": "approved",
+      "updatedAt": "2026-11-27T22:09:14.583Z",
+      "runs": 1,
+      "notes": [
+        "The spec for the DrumR redesign and rebrand is written at `specs/002-drumr/spec.md`. Every requirement cites a decision (D-xxx) or is marked ASSUMPTION, and no `[NEEDS CLARIFICATION]` marker remains.\n\n**Counts**\n- **12 user stories**: 4 at P1, 5 at P2, 3 at P3. Every acceptance scenario is written as Given / When / Then.\n- **48 functional requirements**, FR-001 to FR-048. Seven have no screen and are tagged `[no-ui]`: sitemap, robots file, the single content source, design tokens, the brand files, removing the old images and tokens, and the image script.\n- **18 non-functional requirements**, each with a number or a pass/fail check. They include WCAG 2.2 AA, Lighthouse scores of at least 95 for accessibility and 90 for performance on mobile, no text under 12 px, motion stopped under reduced-motion settings, and no cookies or third-party requests.\n- The spec also has an \"Out of Scope\" section and a \"Changes to Existing Behaviour\" section that maps every affected baseline requirement. No data needs migrating, because the site stores none.\n\n**Constitution**: I amended it to version 2.0.0. It is a major version because two principles were redefined: the dark theme becomes a token-based light brand, and decorative WebP images give way to real kit output and brand diagrams only. The accessibility and honesty rules were also raised to match your decisions.\n\n**Your four answers, now in the spec**\n- **D-024**: the gates diagram, the only one on the site, sits in the hero. \"How it works",
+        "Agent cost: $1.97"
+      ]
+    },
+    "brand": {
+      "status": "approved",
+      "updatedAt": "2026-11-27T22:19:14.755Z",
+      "runs": 2,
+      "notes": [
+        "Contrast (dark): Primary (UI element / large text) on background is 2.46:1, needs 3:1",
+        "ASSUMPTION: color.status.info",
+        "ASSUMPTION: color-dark.status.info",
+        "ASSUMPTION: color.secondary"
+      ]
+    },
+    "ux": {
+      "status": "approved",
+      "updatedAt": "2026-11-28T10:33:02.847Z",
+      "runs": 4,
+      "notes": [
+        "I rewrote NFR-014 so it can be measured. The fix was only needed in the spec, so the design and its exports did not change. I haven't re-run the coherence check.\n\n**The new wording** (`specs/002-drumr/spec.md:328`):\n- **What must pass:** 100 % of the acceptance scenarios of US-1 to US-12, with 0 blocking layout or interaction defects.\n- **Which pages:** `/`, `/glossary`, `/privacy`, `/terms` and the 404 page.\n- **Which browsers:** the 2 latest stable major versions, on the test date, of 6 browsers. That makes 12 browser versions: Chrome, Edge, Firefox and Safari on desktop, Safari on iOS and Chrome on Android.\n- **How it's checked:** before each release, an automated end-to-end run on the Chromium, Firefox and WebKit engines, plus a manual pass on 1 real iOS device and 1 real Android device. Each browser version is scored pass or fail.\n- The source is still marked ASSUMPTION, as in the brief.\n\n**Other files**\n- `ux/design.pen`: I searched every text node for anything about browser support and found none. No frame, flow or state changes, so nothing needed redesigning. I saved the document.\n- `ux/exports/`: no PNGs re-exported, because no frame changed.\n- `ux/manifest.json`: added revision 4. It records the NFR-014 rewrite and says the design and exports are unchanged; revision 3 moves into the history.\n- `specs/002-drumr/traceability.md`: NFR-014 is now marked measurable, and I removed the ⛔ issue line. The next coherence check will confirm whether the new wording passes.\n\n**S",
+        "Agent cost: $0.49"
+      ]
+    },
+    "check": {
+      "status": "approved",
+      "updatedAt": "2026-11-28T10:33:02.889Z",
+      "runs": 2,
+      "notes": [
+        "⚠️ dark: Primary (UI element / large text) on background is 2.46:1 (needs 3:1)"
+      ]
+    },
+    "handoff": {
+      "status": "approved",
+      "updatedAt": "2026-11-28T10:33:02.908Z",
+      "runs": 1,
+      "notes": [
+        "HANDOFF.md written. Download the package or push it to git."
+      ]
+    }
+  },
+  "changeRequests": [],
+  "brandInput": {
+    "files": [],
+    "url": "C:\\Users\\Loic\\Desktop\\DrumR\\brand",
+    "noGuideline": false,
+    "fromCode": false,
+    "submittedAt": "2026-11-27T22:16:52.387Z"
+  }
+}

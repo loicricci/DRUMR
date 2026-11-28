@@ -1,0 +1,4 @@
+activity.jsonl
+*.tmp
+uploads/
+review/

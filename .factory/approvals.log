@@ -1,0 +1,5 @@
+2026-11-27T21:47:28.707Z	discover	sha256:f0ca41244ef3fe45	specs/001-baseline/spec.md,.factory/context.md,.specify/memory/constitution.md
+2026-11-27T22:00:51.400Z	grill	sha256:f669f777a0173efc	specs/002-drumr/brief.md,specs/002-drumr/decisions.md
+2026-11-27T22:09:14.564Z	spec	sha256:5fed5cdc21307be6	specs/002-drumr/spec.md,.specify/memory/constitution.md
+2026-11-28T10:31:17.332Z	ux	sha256:e691f0eb2d57a91c	ux/design.pen,ux/manifest.json
+2026-11-28T10:33:02.844Z	ux	sha256:2edc14ffce2034fc	ux/design.pen,ux/manifest.json

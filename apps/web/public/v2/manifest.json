@@ -1,0 +1,62 @@
+[
+  {
+    "file": "v2/hero-orbit.webp",
+    "size": "1536x1024",
+    "use": "Hero (Night), full width under the headline"
+  },
+  {
+    "file": "v2/stage-idea.webp",
+    "size": "1536x1024",
+    "use": "Stage tile 01 Idea \u2014 palest, faintest"
+  },
+  {
+    "file": "v2/stage-psf.webp",
+    "size": "1536x1024",
+    "use": "Stage tile 02 PSF \u2014 replaces the violet image"
+  },
+  {
+    "file": "v2/stage-pmf.webp",
+    "size": "1536x1024",
+    "use": "Stage tile 03 PMF \u2014 strongest, most vivid"
+  },
+  {
+    "file": "v2/fleet-constellation.webp",
+    "size": "1536x1024",
+    "use": "03 The fleet backdrop (Night)"
+  },
+  {
+    "file": "v2/method-loop.webp",
+    "size": "1536x1024",
+    "use": "02 The method (Light) \u2014 Design Thinking, Lean, Agile fused into one loop"
+  },
+  {
+    "file": "v2/governance-gate.webp",
+    "size": "1536x1024",
+    "use": "Feature tile \u2014 Governance gates"
+  },
+  {
+    "file": "v2/idea-scoring.webp",
+    "size": "1024x1024",
+    "use": "Feature tile \u2014 Idea scoring (0\u201310)"
+  },
+  {
+    "file": "v2/market-intelligence.webp",
+    "size": "1024x1024",
+    "use": "Feature tile \u2014 Market intelligence"
+  },
+  {
+    "file": "v2/ceo-report.webp",
+    "size": "1536x1024",
+    "use": "Feature tile \u2014 CEO progress reports"
+  },
+  {
+    "file": "v2/kits-open-source.webp",
+    "size": "1536x1024",
+    "use": "05 Open source \u2014 the three kits"
+  },
+  {
+    "file": "v2/og-share.webp",
+    "size": "1536x1024",
+    "use": "Social share / Open Graph background (add the logo and headline in code)"
+  }
+]

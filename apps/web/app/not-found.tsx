@@ -1,14 +1,34 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, House } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { StatePanel } from "@/components/site/state-panel";
 
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page does not exist or has moved.",
+};
+
+// Branded 404 (FR-041).
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center">
-      <h1 className="text-6xl font-bold">404</h1>
-      <p className="mt-4 text-lg text-muted-foreground">Page not found</p>
-      <Button asChild className="mt-8">
-        <Link href="/dashboard">Back to dashboard</Link>
+    <StatePanel
+      eyebrow="404"
+      title="Page not found"
+      message="This page does not exist or has moved."
+    >
+      <Button asChild>
+        <Link href="/">
+          Back to home
+          <House aria-hidden="true" />
+        </Link>
       </Button>
-    </div>
+      <Button asChild variant="outline">
+        <Link href="/#kits">
+          <ArrowRight aria-hidden="true" />
+          Get the kits
+        </Link>
+      </Button>
+    </StatePanel>
   );
 }

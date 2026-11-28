@@ -1,137 +1,99 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/legal-page";
+import { COMPANY, CONTACT_EMAIL } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | DrumR",
+  title: "Terms of use",
   description:
-    "The terms governing your use of DrumR, operated by Perceptron Labs.",
+    "The terms for using the DrumR website, an informational site published by Perceptron Labs.",
+  alternates: { canonical: "/terms" },
 };
 
-const LAST_UPDATED = "June 21, 2026";
-const COMPANY = "Perceptron Labs";
-const LEGAL_EMAIL = "hello@perceptron-labs.com";
+const mail = (
+  <a
+    href={`mailto:${CONTACT_EMAIL}`}
+    className="rounded-sm font-semibold text-accent underline-offset-4 hover:underline"
+  >
+    {CONTACT_EMAIL}
+  </a>
+);
 
+// Rewritten for an informational static site (FR-039, D-014).
 const sections: LegalSection[] = [
   {
-    heading: "Agreement to terms",
+    heading: "About these terms",
     body: (
       <p>
-        These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and
-        use of the DrumR website and application (the &ldquo;Service&rdquo;),
-        operated by {COMPANY} (&ldquo;{COMPANY},&rdquo; &ldquo;we,&rdquo;
-        &ldquo;us,&rdquo; or &ldquo;our&rdquo;). By accessing or using the
-        Service, joining the waitlist, or creating an account, you agree to be
-        bound by these Terms. If you do not agree, do not use the Service.
+        These terms cover your use of the DrumR website, published by {COMPANY}{" "}
+        (&ldquo;we&rdquo;). By using the site, you agree to them. If you do not
+        agree, please do not use the site.
       </p>
     ),
   },
   {
-    heading: "Eligibility",
+    heading: "What the site is",
     body: (
       <p>
-        You must be at least 18 years old, or the age of legal majority in your
-        jurisdiction, and able to form a binding contract to use the Service. If
-        you use the Service on behalf of an organization, you represent that you
-        are authorized to bind that organization to these Terms.
+        The site explains the DrumR method and links to the DrumR kits on
+        GitHub. It is informational only. It has no accounts, does not store
+        anything you write and does not sell anything.
       </p>
     ),
   },
   {
-    heading: "Accounts",
-    body: (
-      <p>
-        You are responsible for maintaining the confidentiality of your account
-        credentials and for all activity that occurs under your account. You
-        agree to provide accurate information and to notify us promptly of any
-        unauthorized use. We may suspend or terminate accounts that violate
-        these Terms.
-      </p>
-    ),
-  },
-  {
-    heading: "Acceptable use",
+    heading: "The kits and their licences",
     body: (
       <>
-        <p>You agree not to:</p>
-        <ul className="list-disc space-y-2 pl-5">
-          <li>Use the Service for any unlawful or fraudulent purpose;</li>
-          <li>
-            Infringe the intellectual property or privacy rights of others;
-          </li>
-          <li>
-            Upload malicious code, attempt to gain unauthorized access, or
-            disrupt the integrity or performance of the Service;
-          </li>
-          <li>
-            Reverse engineer, scrape, or resell the Service except as permitted
-            by law; or
-          </li>
-          <li>
-            Submit content that is unlawful, harmful, or that you do not have the
-            right to submit.
-          </li>
-        </ul>
+        <p>
+          The kits are separate open source projects hosted on GitHub. Each kit
+          is licensed under the licence in its own repository, and that licence
+          governs how you may use, copy, change and share it. These terms do not
+          change or replace it.
+        </p>
+        <p>
+          The kits run on your machine inside Claude Code. You are responsible
+          for how you use them, for your own Claude Code account and usage, and
+          for checking what they produce before you rely on it.
+        </p>
       </>
-    ),
-  },
-  {
-    heading: "Your content",
-    body: (
-      <p>
-        You retain ownership of the content you submit to the Service, including
-        ideas, hypotheses, personas, experiments, and other materials (&ldquo;Your
-        Content&rdquo;). You grant {COMPANY} a limited, non-exclusive license to
-        host, process, and use Your Content solely to operate and improve the
-        Service and to generate outputs for you. You are responsible for Your
-        Content and for ensuring you have the rights necessary to submit it.
-      </p>
     ),
   },
   {
     heading: "AI-generated output",
     body: (
       <p>
-        The Service uses AI agents to generate scores, recommendations,
-        validation guidance, and reports. AI output is generated automatically,
-        may be inaccurate or incomplete, and is provided for informational
-        purposes only. It does not constitute professional, legal, financial,
-        investment, or business advice. You are solely responsible for any
-        decisions you make based on the Service, and you should independently
-        verify outputs before relying on them.
+        The kits use AI models to research, score and write. Their output can be
+        incomplete or wrong. It is a starting point for your own judgement, not
+        professional, financial or legal advice.
       </p>
     ),
   },
   {
-    heading: "Intellectual property",
+    heading: "Site content and brand",
     body: (
       <p>
-        The Service, including its software, design, text, and branding
-        (excluding Your Content), is owned by {COMPANY} and protected by
-        intellectual property laws. Except as expressly permitted, you may not
-        copy, modify, distribute, or create derivative works from the Service.
+        The text, design and the DrumR name and logo on this site belong to{" "}
+        {COMPANY}. You may link to the site and quote it with a credit. The
+        kits&apos; code is covered by their own licences, as described above.
       </p>
     ),
   },
   {
-    heading: "Third-party services",
+    heading: "Links to other sites",
     body: (
       <p>
-        The Service may integrate with or link to third-party services. We are
-        not responsible for the content, policies, or practices of third
-        parties, and your use of those services is governed by their own terms.
+        The site links to GitHub and to other websites. We do not control them,
+        and their own terms and policies apply when you visit them.
       </p>
     ),
   },
   {
-    heading: "Disclaimer of warranties",
+    heading: "No warranty",
     body: (
       <p>
-        The Service is provided &ldquo;as is&rdquo; and &ldquo;as
-        available&rdquo; without warranties of any kind, whether express or
-        implied, including warranties of merchantability, fitness for a
-        particular purpose, and non-infringement. We do not warrant that the
-        Service will be uninterrupted, error-free, or secure, or that any output
-        will be accurate or reliable.
+        The site is provided &ldquo;as is&rdquo;. We try to keep it accurate and
+        available, but we do not guarantee that it is complete, current or
+        always online.
       </p>
     ),
   },
@@ -139,75 +101,35 @@ const sections: LegalSection[] = [
     heading: "Limitation of liability",
     body: (
       <p>
-        To the maximum extent permitted by law, {COMPANY} and its affiliates
-        will not be liable for any indirect, incidental, special, consequential,
-        or punitive damages, or for any loss of profits, revenue, data, or
-        goodwill arising from your use of the Service. Our total liability for
-        any claim relating to the Service will not exceed the greater of the
-        amount you paid us in the twelve months preceding the claim or USD 100.
+        To the extent the law allows, {COMPANY} is not liable for any indirect
+        or consequential loss arising from your use of the site or from
+        decisions you make based on it.
       </p>
     ),
   },
   {
-    heading: "Indemnification",
+    heading: "Changes",
     body: (
       <p>
-        You agree to indemnify and hold harmless {COMPANY} and its affiliates
-        from any claims, damages, liabilities, and expenses arising out of your
-        use of the Service, Your Content, or your violation of these Terms or
-        applicable law.
+        We may update these terms. When we do, the &ldquo;Last updated&rdquo;
+        date at the top changes too.
       </p>
     ),
   },
   {
-    heading: "Termination",
-    body: (
-      <p>
-        We may suspend or terminate your access to the Service at any time, with
-        or without notice, if you violate these Terms or if we discontinue the
-        Service. You may stop using the Service at any time. Provisions that by
-        their nature should survive termination will survive.
-      </p>
-    ),
-  },
-  {
-    heading: "Changes to these terms",
-    body: (
-      <p>
-        We may modify these Terms from time to time. When we make material
-        changes, we will update the &ldquo;Last updated&rdquo; date above and,
-        where appropriate, notify you. Your continued use of the Service after
-        changes take effect constitutes acceptance of the revised Terms.
-      </p>
-    ),
-  },
-  {
-    heading: "Contact us",
-    body: (
-      <p>
-        Questions about these Terms can be sent to {COMPANY} at{" "}
-        <a
-          href={`mailto:${LEGAL_EMAIL}`}
-          className="text-landing-accent underline-offset-4 hover:underline"
-        >
-          {LEGAL_EMAIL}
-        </a>
-        .
-      </p>
-    ),
+    heading: "Contact",
+    body: <p>Questions about these terms: {mail}.</p>,
   },
 ];
 
-export default function TermsOfServicePage() {
+export default function TermsPage() {
   return (
     <LegalPage
-      title="Terms of Service"
-      lastUpdated={LAST_UPDATED}
-      intro={
+      title="Terms of use"
+      summary={
         <p>
-          Please read these Terms carefully before using DrumR. They form a
-          binding agreement between you and {COMPANY} and govern your access to
-          and use of the Service.
+          This is an informational site with no accounts and no stored content.
+          Each kit is licensed under the licence in its own repository.
         </p>
       }
       sections={sections}
