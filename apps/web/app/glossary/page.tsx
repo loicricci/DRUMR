@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { BrandImage, type BrandRender } from "@/components/site/brand-image";
-import { gates, type GateId } from "@/lib/content";
+import { ExternalLink } from "@/components/site/external-link";
+import {
+  agentsIn,
+  gates,
+  KIT_LINK,
+  repoLabel,
+  repoUrl,
+  type GateId,
+} from "@/lib/content";
 import { gateTone } from "@/lib/gate-tone";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +29,8 @@ const gateRender: Record<GateId, BrandRender> = {
 };
 
 // "The three gates" (FR-035 to FR-037). Anchor pills replace a second diagram (UXD-10).
+// Since specs/005-landing (FR-035) it also carries what left the home page: each
+// gate's agents, kit, command and repository.
 export default function GlossaryPage() {
   return (
     <>
@@ -129,6 +138,15 @@ export default function GlossaryPage() {
                   <p className="mt-1.5">Advance when: {gate.condition}</p>
                 </div>
 
+                <h3 className="mt-7 text-sm font-semibold text-muted-foreground">
+                  Agents
+                </h3>
+                <p className="mt-2">
+                  {agentsIn(gate.id)
+                    .map((agent) => agent.name)
+                    .join(", ")}
+                </p>
+
                 <p className="mt-6 flex flex-wrap items-center gap-3">
                   <span className="font-semibold">{gate.kit.name}</span>
                   {gate.kit.command && (
@@ -140,6 +158,17 @@ export default function GlossaryPage() {
                     {gate.kit.available ? "Available" : "Coming soon"}
                   </Badge>
                 </p>
+                {gate.kit.repo && (
+                  <p className="mt-3">
+                    <ExternalLink
+                      href={repoUrl(gate.kit.repo)}
+                      className="inline-flex min-h-6 items-center gap-1 rounded-sm font-mono text-sm text-accent underline-offset-4 hover:underline"
+                    >
+                      {repoLabel(gate.kit.repo)}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </ExternalLink>
+                  </p>
+                )}
               </div>
             </div>
           </section>
@@ -164,10 +193,10 @@ export default function GlossaryPage() {
               </p>
             </div>
             <Button asChild variant="inverse" className="shrink-0">
-              <Link href="/#kits">
-                Get the kits
-                <ArrowRight aria-hidden="true" />
-              </Link>
+              <ExternalLink href={KIT_LINK.href}>
+                {KIT_LINK.label}
+                <ArrowUpRight aria-hidden="true" />
+              </ExternalLink>
             </Button>
           </div>
         </div>

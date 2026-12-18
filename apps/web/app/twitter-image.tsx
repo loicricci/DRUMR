@@ -5,15 +5,15 @@ import {
 } from "@/lib/og/share-image";
 
 export const dynamic = "force-static";
-export const alt = "DrumR: evidence, not conviction";
+export const alt = "DrumR: test your idea before you build it";
 export const size = shareImageSize;
 export const contentType = shareImageContentType;
 
 export default function TwitterImage() {
   return renderShareImage({
-    eyebrow: "Open source kits for Claude Code",
-    title: "Evidence, not conviction.",
+    eyebrow: "Free, open source Claude Code kit",
+    title: "Test your idea before you build it.",
     description:
-      "Three free kits that take you from an idea to product-market fit, one gate at a time.",
+      "Web research with sources, fixed scores and a written decision: Advance, Iterate or Park.",
   });
 }

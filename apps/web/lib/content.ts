@@ -3,11 +3,14 @@
 // Every page, diagram and count reads from this file.
 
 export const SITE_NAME = "DrumR";
-export const SITE_URL = "https://drumr.ai";
+// FR-023: the site's single base URL.
+export const SITE_URL = "https://drumr.azurdigital.co";
+export const SITE_BRAND_LINE = "Evidence, not conviction.";
 export const SITE_TAGLINE =
-  "Open source Claude Code kits, from idea to product-market fit.";
+  "Open source Claude Code kits, from idea to Problem-Solution Fit.";
+export const SITE_TITLE = "DrumR: test your idea before you build it";
 export const SITE_DESCRIPTION =
-  "DrumR is three free, open source Claude Code kits that take founders, product teams and innovation leads from Ideation to Problem-Solution Fit to Product-Market Fit, one gate at a time.";
+  "DrumR is a free, open source Claude Code kit that tests your idea before you build it: web research with sources, scores on fixed thresholds and a written decision, Advance, Iterate or Park.";
 
 export const COMPANY = "Perceptron Labs";
 export const COMPANY_URL = "https://perceptron-labs.com";
@@ -275,106 +278,197 @@ export const agentGroups: {
 
 const ideationKit = gates[0].kit;
 
-// The two steps shown in the hero (FR-014, D-025).
-export const startSteps: { label: string; text: string }[] = [
-  {
-    label: "Clone the Ideation Kit",
-    text: `git clone ${repoUrl(ideationKit.repo ?? "")}.git`,
-  },
-  { label: "Run it in Claude Code", text: ideationKit.command ?? "" },
-];
+export const IDEATION_REPO_URL = repoUrl(ideationKit.repo ?? "");
+export const IDEATION_COMMAND = ideationKit.command ?? "";
 
-export const methodParagraph =
-  "DrumR does not invent a framework. It runs three that already work. Design Thinking starts from the people with the problem. Lean turns each belief into a cheap experiment. Agile keeps the loop short, so you iterate, pivot or advance on evidence.";
+// Header links on every page (005 FR-019: the kit link replaces "Get the kits").
+export const GLOSSARY_LINK = { href: "/glossary", label: "The three gates" };
+export const KIT_LINK = { href: IDEATION_REPO_URL, label: "Ideation Kit on GitHub" };
 
-export const homeSections = [
-  { id: "how-it-works", label: "How it works" },
-  { id: "what-you-get", label: "What you get" },
-  { id: "agents", label: "Agents" },
-  { id: "kits", label: "Get started" },
-  { id: "faq", label: "FAQ" },
-] as const;
-
-export type FaqEntry = {
-  question: string;
-  answer: string;
-  link?: { href: string; label: string };
-};
-
-export const faq: FaqEntry[] = [
-  {
-    question: "What do I need to run the kits?",
-    answer:
-      "Claude Code and a terminal. Each kit is a GitHub repo that you clone and open in Claude Code.",
+// The landing page "/" (specs/005-landing). Every text is copied word for word
+// from specs/005-landing/copy.json (FR-002, FR-020). Titles and lines that the
+// page styles in parts are arrays: the parts joined by a space are the copy item.
+// Not shown, on the owner's request for a shorter hero (D-141, approved D-147):
+// hero.lede, hero.note.signup, hero.note.local and problem.body1.
+export const home = {
+  hero: {
+    title: ["Is it worth building?", "Test your idea before you build it."],
+    sub: "Building is cheap now, but the wrong idea still costs you time. This free Claude Code kit tests yours and ends in a written decision.",
+    cta: "Open the Ideation Kit on GitHub",
+    noteFree: "Free and open source.",
+    noteTime: "One run takes under 30 minutes.",
+    steps: [
+      {
+        label: "Clone the kit",
+        // Shown with a line-break opportunity between the two parts.
+        parts: ["git clone https://github.com/", `${GITHUB_OWNER}/${ideationKit.repo}.git`],
+        text: `git clone ${IDEATION_REPO_URL}.git`,
+      },
+      {
+        label: "Run it in Claude Code",
+        parts: [IDEATION_COMMAND],
+        text: IDEATION_COMMAND,
+      },
+    ],
+    copy: "Copy",
+    copied: "Copied",
   },
-  {
-    question: "What does it cost?",
-    answer:
-      "The kits are free and open source. Each kit's licence is in its repo. You only pay for your own Claude Code usage.",
+  problem: {
+    title: ["Building got cheap.", "Time lost on the wrong idea did not."],
+    pains: [
+      "You pick on gut feeling.",
+      "A chat with an AI agrees with you.",
+      "No fixed scale tells you when to stop.",
+    ],
+    notFor: "Not for you if you want your idea confirmed, not tested.",
   },
-  {
-    question: "Where does my data go?",
-    answer:
-      "The kits run on your machine, inside Claude Code, and write their output to a folder in the repo you cloned. DrumR has no server and this site collects nothing. Your prompts are processed by Claude Code like any other session.",
+  how: {
+    title: "Structure first. Four steps, one decision.",
+    tabsLabel: "The four steps of one run",
+    steps: [
+      {
+        title: "Start from you",
+        text: "A founder interview gives 10 ideas. Or bring your own.",
+        count: "Step 1 of 4",
+      },
+      {
+        title: "Research with sources",
+        text: "Each idea is checked on the open web. Every claim has a source.",
+        count: "Step 2 of 4",
+      },
+      {
+        title: "Fixed scores",
+        text: "Desirability, viability and feasibility, on the same scale every run.",
+        count: "Step 3 of 4",
+      },
+      {
+        title: "A written decision",
+        text: "Advance, Iterate or Park, with four files in your repo.",
+        count: "Step 4 of 4",
+      },
+    ],
+    thresholds: "Advance at 7.5 or more. Iterate from 6.0 to 7.4. Park below 6.0.",
+    writtenBy: "Written by /ideate · run 2026-12-07-0701",
+    scope: "Next gate: the PSF Kit, with /validate. The PMF Kit is in progress.",
+    glossary: "See the three gates",
   },
-  {
-    question: "What do PSF and PMF mean?",
-    answer:
-      "PSF is Problem-Solution Fit: the problem is real and your solution earns a response. PMF is Product-Market Fit: the market wants the product enough to come back.",
-    link: { href: "/glossary", label: "Learn the three gates" },
+  proof: {
+    title: "It can say no. It did.",
+    lead: "A real run checked 10 AI product ideas in one go. None passed, so none cost weeks of building.",
+    resultLabel: "Result",
+    result: "0 Advance · 4 Iterate · 6 Park",
+    topLabel: "Top idea",
+    top: "AgentAudit, 6.65: Iterate",
+    weights: "Weights: desirability 40 %, viability 35 %, feasibility 25 %.",
+    quote: '"The evidence does not justify inflation."',
+    quoteSource: "From its scorecard.md",
   },
-  {
-    question: "When does the PMF Kit ship?",
-    answer:
-      "There is no date yet. The PMF Kit is in progress. This page will link to it when it ships.",
-  },
-];
-
-// One real Ideation Kit run (FR-021 to FR-024, D-017).
-// Source: output/2026-11-09-1957/ in github.com/loicricci/DrumR_Ideation.
-// Values are copied from that run's scorecard.md. Do not edit them by hand.
-export const sampleRun = {
-  id: "2026-11-09-1957",
-  command: "/ideate",
-  folder: "output/2026-11-09-1957/",
-  steps: [
-    {
-      agent: "Founder interview",
-      does: "5 rounds on background, edge and constraints",
-      output: "founder-profile.md",
-    },
-    {
-      agent: "Ideator",
-      does: "10 ideas generated",
-      output: "ideas.md",
-    },
-    {
-      agent: "Market Intelligence",
-      does: "each idea researched on the open web",
-      output: "market-research.md",
-    },
-    {
-      agent: "Governance",
-      does: "10 ideas scored and ranked",
-      output: "scorecard.md",
-    },
-  ],
-  result: "0 Advance · 5 Iterate · 5 Park",
-  thresholds: "Advance at 7.5 or more. Iterate from 6.0 to 7.4. Park below 6.0.",
-  top: {
-    id: "IDEA-04",
-    title: "Coach Mode (audience-coached improv)",
-    rank: "Rank 1 of 10",
-    gate: "Iterate",
-    composite: 6.9,
-    summary:
-      "Best-evidenced demand mechanic in the set, gated by whether abuse moderation can be automated and whether concurrent-stream economics survive $5 per season.",
-    scores: [
-      { label: "Desirability", value: 8, scale: 10 },
-      { label: "Viability", value: 7, scale: 10 },
-      { label: "Feasibility", value: 5, scale: 10 },
+  faq: {
+    title: "Nothing hidden.",
+    entries: [
+      {
+        question: "Why not just ask Claude about my idea?",
+        answer:
+          "You can. But a chat tends to agree with you. The kit turns it into a method: a founder interview, web research with citations, and scores on desirability, viability and feasibility against fixed thresholds. It ends in a decision that can say Park. Everything is written as files in your repo.",
+      },
+      {
+        question: "What does it cost, and can my team use it?",
+        answer:
+          "Nothing. The Ideation Kit and the PSF Kit are free and open source under the MIT licence, so a team can clear them. You only pay for your own Claude Code usage.",
+      },
+      {
+        question: "How long does a run take?",
+        answer:
+          "Under 30 minutes for one run. Compare that with the weeks you can lose building the wrong idea.",
+      },
+      {
+        question: "Where does my idea go?",
+        answer:
+          "The kit runs on your machine, inside Claude Code, and writes its files to your repo. DrumR has no server and this site collects nothing. Your prompts are processed by Claude Code like any other session.",
+      },
+      {
+        question: "Can I bring my own ideas?",
+        answer:
+          "Yes. The kit scores the ideas you bring, or generates 10 from a founder interview. Ideation to Problem-Solution Fit is ready. The PMF Kit is in progress, with no date yet.",
+      },
     ],
   },
-  headline:
-    "No idea cleared the Advance bar in this run. That is the honest read of the evidence.",
+  finalCta: {
+    title: "Know in under 30 minutes, not after weeks of building.",
+    body: "Clone the kit, run /ideate, get your decision.",
+    cta: "Open the Ideation Kit on GitHub",
+  },
+};
+
+// One real Ideation Kit run on AI product ideas (005 FR-005 to FR-007, FR-020, D-136).
+// Source: specs/004-landing/sample-run/ (run 2026-12-07-0701). The run folder is not
+// public, so the page shows its values and never links to it (D-138).
+// Values and quoted lines are copied from the run's files. Do not edit them by hand.
+export const sampleRun = {
+  id: "2026-12-07-0701",
+  /** The four files the run writes, in run order. */
+  files: ["founder-profile.md", "ideas.md", "market-research.md", "scorecard.md"],
+  /** The fixed scale shown on the page runs from 4.0 to 8.5. */
+  scale: { min: 4, max: 8.5, iterate: 6, advance: 7.5, ticks: [4, 5, 6, 7, 7.5, 8] },
+  zones: [
+    { id: "park", name: "Park", range: "< 6.0" },
+    { id: "iterate", name: "Iterate", range: "6.0–7.4" },
+    { id: "advance", name: "Advance", range: "≥ 7.5" },
+  ],
+  gatesLine: "Advance ≥ 7.5, Iterate 6.0–7.4, Park < 6.0. Thresholds not lowered.",
+  /** scorecard.md, ranked summary. */
+  ideas: [
+    { id: "IDEA-10", composite: 6.65, gate: "iterate" },
+    { id: "IDEA-03", composite: 6.4, gate: "iterate" },
+    { id: "IDEA-04", composite: 6.1, gate: "iterate" },
+    { id: "IDEA-07", composite: 6.05, gate: "iterate" },
+    { id: "IDEA-01", composite: 5.9, gate: "park" },
+    { id: "IDEA-02", composite: 5.75, gate: "park" },
+    { id: "IDEA-08", composite: 5.65, gate: "park" },
+    { id: "IDEA-09", composite: 5.65, gate: "park" },
+    { id: "IDEA-05", composite: 5.55, gate: "park" },
+    { id: "IDEA-06", composite: 4.9, gate: "park" },
+  ],
+  top: {
+    id: "IDEA-10",
+    title: "AgentAudit (productized agent-design critique)",
+    rank: "Rank 1 of 10",
+    gate: "Gate: Iterate",
+    composite: "6.65",
+    compositeLabel: "Composite",
+    sum: "0.40×7 + 0.35×6 + 0.25×7",
+    scores: [
+      { label: "Desirability", value: 7 },
+      { label: "Viability", value: 6 },
+      { label: "Feasibility", value: 7 },
+    ],
+  },
+  /** market-research.md, IDEA-10: one sourced claim. */
+  finding: {
+    line: "Contra prompt-injection audit from $349 (2 weeks); Fiverr retainers from $700/mo.",
+    sourceLabel: "Source:",
+    source: "securitywall.co/blog/llm-security-audit-cost",
+    note: "no clear productized self-serve competitor surfaced.",
+    confidence: "Confidence: Medium",
+  },
+  /** scorecard.md, header notes. */
+  scoringNotes: [
+    "Each dimension score is the rounded average of its sub-criteria.",
+    "Scores above 7 or below 4 cite a market-research finding.",
+  ],
+  /** founder-profile.md, as the file viewer shows it. */
+  profile: [
+    { heading: "## Run brief" },
+    { key: "Target buyer:", value: "Agent / LLM builders" },
+    { key: "Founder's own felt pain in this domain:", value: "Distribution & launch" },
+    { heading: "## Team" },
+    { key: "Composition:", value: "Solo · part-time (building alongside a job for now)." },
+    {
+      key: "Commitment:",
+      value: "Nights/weekends today; would go full-time on a real traction signal.",
+    },
+    { heading: "## Background & expertise" },
+    { key: "Domains:", value: "AI / ML / agents; infrastructure & platform engineering." },
+    { key: "Track record:", value: "Has founded a company before." },
+  ] as ({ heading: string } | { key: string; value: string })[],
 };

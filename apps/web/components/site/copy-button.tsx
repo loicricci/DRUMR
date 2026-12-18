@@ -10,11 +10,14 @@ export function CopyButton({
   text,
   label,
   className,
+  bare,
 }: {
   text: string;
   /** What is being copied, for the accessible name: "Copy <label>". */
   label: string;
   className?: string;
+  /** Text-only button styled by its className alone, with the idle and done labels given here. */
+  bare?: { idle: string; done: string };
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -32,6 +35,24 @@ export function CopyButton({
     setCopied(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2000);
+  }
+
+  if (bare) {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={copied ? undefined : `${bare.idle} ${label}`}
+          className={cn(className, copied && "is-done")}
+        >
+          {copied ? bare.done : bare.idle}
+        </button>
+        <span role="status" aria-live="polite" className="sr-only">
+          {copied ? `Copied ${text} to the clipboard` : ""}
+        </span>
+      </>
+    );
   }
 
   return (

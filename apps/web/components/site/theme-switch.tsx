@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 type Theme = "light" | "night" | "system";
 
-const STORAGE_KEY = "drumr-theme";
+const STORAGE_KEY = THEME_STORAGE_KEY;
 
 const options: { value: Theme; label: string; Icon: typeof Sun }[] = [
   { value: "light", label: "Light", Icon: Sun },
@@ -73,5 +74,3 @@ export function ThemeSwitch({ labels = false }: { labels?: boolean }) {
   );
 }
 
-// Runs before first paint so a saved theme never flashes.
-export const themeInitScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("${STORAGE_KEY}");if(t==="light"||t==="night")d.setAttribute("data-theme",t)}catch(e){}})()`;

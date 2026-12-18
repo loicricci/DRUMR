@@ -3,8 +3,8 @@ import { Hanken_Grotesk, Inter } from "next/font/google";
 import { RevealObserver } from "@/components/site/reveal-observer";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { themeInitScript } from "@/components/site/theme-switch";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/content";
+import { themeInitScript } from "@/lib/theme";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,7 +24,7 @@ const hanken = Hanken_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DrumR: evidence, not conviction",
+    default: SITE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -43,6 +43,11 @@ export const viewport: Viewport = {
   ],
 };
 
+// Motion is opt-in (PB-08): the landing page's entrance and loop motion runs only
+// under html.is-anim, set here before first paint and never under reduced motion.
+// Without JavaScript every element shows its final state at once.
+const motionInitScript = `(function(){try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-anim")}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: {
@@ -51,7 +56,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + ";" + motionInitScript }} />
       </head>
       <body className={`${inter.variable} ${hanken.variable} font-sans`}>
         <a

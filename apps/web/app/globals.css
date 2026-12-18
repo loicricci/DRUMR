@@ -224,6 +224,11 @@
   }
 
   body {
+    /* The font tokens as plain custom properties, for stylesheets outside Tailwind (app/landing.css).
+       Set on body, where next/font defines --font-inter. Same values as the theme above. */
+    --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont,
+      "SF Pro Display", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
