@@ -43,9 +43,9 @@ export const viewport: Viewport = {
   ],
 };
 
-// Motion is opt-in (PB-08): the landing page's entrance and loop motion runs only
-// under html.is-anim, set here before first paint and never under reduced motion.
-// Without JavaScript every element shows its final state at once.
+// The landing page's entrance motion runs only under html.is-anim, set here before
+// first paint and never under reduced motion, so no element flashes its final state
+// first. Without JavaScript every element simply shows its final state.
 const motionInitScript = `(function(){try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-anim")}catch(e){}})()`;
 
 export default function RootLayout({

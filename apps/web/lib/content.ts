@@ -285,18 +285,14 @@ export const IDEATION_COMMAND = ideationKit.command ?? "";
 export const GLOSSARY_LINK = { href: "/glossary", label: "The three gates" };
 export const KIT_LINK = { href: IDEATION_REPO_URL, label: "Ideation Kit on GitHub" };
 
-// The landing page "/" (specs/005-landing). Every text is copied word for word
-// from specs/005-landing/copy.json (FR-002, FR-020). Titles and lines that the
-// page styles in parts are arrays: the parts joined by a space are the copy item.
-// Not shown, on the owner's request for a shorter hero (D-141, approved D-147):
-// hero.lede, hero.note.signup, hero.note.local and problem.body1.
+// The landing page "/". Copy is short on purpose: each section makes one point
+// and each fact appears once. Titles that the page styles in parts are arrays.
 export const home = {
   hero: {
     title: ["Is it worth building?", "Test your idea before you build it."],
-    sub: "Building is cheap now, but the wrong idea still costs you time. This free Claude Code kit tests yours and ends in a written decision.",
+    sub: "A free Claude Code kit. It researches your idea on the web with sources, scores it on fixed thresholds and writes the decision: Advance, Iterate or Park.",
     cta: "Open the Ideation Kit on GitHub",
-    noteFree: "Free and open source.",
-    noteTime: "One run takes under 30 minutes.",
+    note: "Free and open source. One run takes under 30 minutes.",
     steps: [
       {
         label: "Clone the kit",
@@ -312,6 +308,9 @@ export const home = {
     ],
     copy: "Copy",
     copied: "Copied",
+    cardLabel: "One idea from a real run",
+    pause: "Pause",
+    replay: "Replay",
   },
   problem: {
     title: ["Building got cheap.", "Time lost on the wrong idea did not."],
@@ -324,42 +323,36 @@ export const home = {
   },
   how: {
     title: "Structure first. Four steps, one decision.",
-    tabsLabel: "The four steps of one run",
+    lead: "Each step writes a file to your repo. The lines shown with each step are from a real run.",
+    runLabel: "Run",
     steps: [
       {
         title: "Start from you",
         text: "A founder interview gives 10 ideas. Or bring your own.",
-        count: "Step 1 of 4",
       },
       {
         title: "Research with sources",
         text: "Each idea is checked on the open web. Every claim has a source.",
-        count: "Step 2 of 4",
       },
       {
         title: "Fixed scores",
         text: "Desirability, viability and feasibility, on the same scale every run.",
-        count: "Step 3 of 4",
       },
       {
         title: "A written decision",
         text: "Advance, Iterate or Park, with four files in your repo.",
-        count: "Step 4 of 4",
       },
     ],
-    thresholds: "Advance at 7.5 or more. Iterate from 6.0 to 7.4. Park below 6.0.",
-    writtenBy: "Written by /ideate · run 2026-12-07-0701",
     scope: "Next gate: the PSF Kit, with /validate. The PMF Kit is in progress.",
     glossary: "See the three gates",
   },
   proof: {
     title: "It can say no. It did.",
     lead: "A real run checked 10 AI product ideas in one go. None passed, so none cost weeks of building.",
-    resultLabel: "Result",
-    result: "0 Advance · 4 Iterate · 6 Park",
+    boardLabel: "The 10 ideas of the run on the fixed scale",
+    ideas: "ideas",
     topLabel: "Top idea",
     top: "AgentAudit, 6.65: Iterate",
-    weights: "Weights: desirability 40 %, viability 35 %, feasibility 25 %.",
     quote: '"The evidence does not justify inflation."',
     quoteSource: "From its scorecard.md",
   },
@@ -400,75 +393,100 @@ export const home = {
   },
 };
 
-// One real Ideation Kit run on AI product ideas (005 FR-005 to FR-007, FR-020, D-136).
-// Source: specs/004-landing/sample-run/ (run 2026-12-07-0701). The run folder is not
-// public, so the page shows its values and never links to it (D-138).
-// Values and quoted lines are copied from the run's files. Do not edit them by hand.
+export type RunGate = "park" | "iterate" | "advance";
+
+// One real Ideation Kit run on AI product ideas (run 2026-12-07-0701).
+// Source: specs/004-landing/sample-run/. The run folder is not public, so the page
+// shows its values and never links to it (D-138).
+// Values and quoted lines are copied from the run's files, with the Markdown marks
+// removed. Do not edit them by hand. Each quoted line keeps the source the file
+// gives for that line, never another one.
 export const sampleRun = {
   id: "2026-12-07-0701",
   /** The four files the run writes, in run order. */
   files: ["founder-profile.md", "ideas.md", "market-research.md", "scorecard.md"],
-  /** The fixed scale shown on the page runs from 4.0 to 8.5. */
-  scale: { min: 4, max: 8.5, iterate: 6, advance: 7.5, ticks: [4, 5, 6, 7, 7.5, 8] },
+  /** The part of the 0 to 10 scale the page shows. */
+  scale: { min: 4, max: 8.5, ticks: [4, 5, 6, 7, 7.5, 8] },
+  /** The fixed gates, low to high. `from` is where each zone starts on the scale. */
   zones: [
-    { id: "park", name: "Park", range: "< 6.0" },
-    { id: "iterate", name: "Iterate", range: "6.0–7.4" },
-    { id: "advance", name: "Advance", range: "≥ 7.5" },
-  ],
-  gatesLine: "Advance ≥ 7.5, Iterate 6.0–7.4, Park < 6.0. Thresholds not lowered.",
+    { id: "park", name: "Park", range: "< 6.0", from: 4 },
+    { id: "iterate", name: "Iterate", range: "6.0–7.4", from: 6 },
+    { id: "advance", name: "Advance", range: "≥ 7.5", from: 7.5 },
+  ] as { id: RunGate; name: string; range: string; from: number }[],
   /** scorecard.md, ranked summary. */
   ideas: [
-    { id: "IDEA-10", composite: 6.65, gate: "iterate" },
-    { id: "IDEA-03", composite: 6.4, gate: "iterate" },
-    { id: "IDEA-04", composite: 6.1, gate: "iterate" },
-    { id: "IDEA-07", composite: 6.05, gate: "iterate" },
-    { id: "IDEA-01", composite: 5.9, gate: "park" },
-    { id: "IDEA-02", composite: 5.75, gate: "park" },
-    { id: "IDEA-08", composite: 5.65, gate: "park" },
-    { id: "IDEA-09", composite: 5.65, gate: "park" },
-    { id: "IDEA-05", composite: 5.55, gate: "park" },
-    { id: "IDEA-06", composite: 4.9, gate: "park" },
-  ],
+    { id: "IDEA-10", name: "AgentAudit", composite: 6.65, gate: "iterate" },
+    { id: "IDEA-03", name: "MeterKit", composite: 6.4, gate: "iterate" },
+    { id: "IDEA-04", name: "Boomerang", composite: 6.1, gate: "iterate" },
+    { id: "IDEA-07", name: "LaunchDay", composite: 6.05, gate: "iterate" },
+    { id: "IDEA-01", name: "LaunchPad", composite: 5.9, gate: "park" },
+    { id: "IDEA-02", name: "RegressionGuard", composite: 5.75, gate: "park" },
+    { id: "IDEA-08", name: "ReelBot", composite: 5.65, gate: "park" },
+    { id: "IDEA-09", name: "FirstHundred", composite: 5.65, gate: "park" },
+    { id: "IDEA-05", name: "ShipLog", composite: 5.55, gate: "park" },
+    { id: "IDEA-06", name: "PageForge", composite: 4.9, gate: "park" },
+  ] as { id: string; name: string; composite: number; gate: RunGate }[],
+  /** scorecard.md, the card of the rank-1 idea. Its title in the file is "AgentAudit (productized agent-design critique)". */
   top: {
     id: "IDEA-10",
-    title: "AgentAudit (productized agent-design critique)",
+    name: "AgentAudit",
+    kind: "productized agent-design critique",
     rank: "Rank 1 of 10",
     gate: "Gate: Iterate",
     composite: "6.65",
     compositeLabel: "Composite",
     sum: "0.40×7 + 0.35×6 + 0.25×7",
     scores: [
-      { label: "Desirability", value: 7 },
-      { label: "Viability", value: 6 },
-      { label: "Feasibility", value: 7 },
+      { label: "Desirability", value: 7, weight: "× 0.40" },
+      { label: "Viability", value: 6, weight: "× 0.35" },
+      { label: "Feasibility", value: 7, weight: "× 0.25" },
     ],
   },
-  /** market-research.md, IDEA-10: one sourced claim. */
-  finding: {
-    line: "Contra prompt-injection audit from $349 (2 weeks); Fiverr retainers from $700/mo.",
-    sourceLabel: "Source:",
-    source: "securitywall.co/blog/llm-security-audit-cost",
-    note: "no clear productized self-serve competitor surfaced.",
-    confidence: "Confidence: Medium",
-  },
-  /** scorecard.md, header notes. */
-  scoringNotes: [
-    "Each dimension score is the rounded average of its sub-criteria.",
-    "Scores above 7 or below 4 cite a market-research finding.",
-  ],
-  /** founder-profile.md, as the file viewer shows it. */
-  profile: [
-    { heading: "## Run brief" },
-    { key: "Target buyer:", value: "Agent / LLM builders" },
-    { key: "Founder's own felt pain in this domain:", value: "Distribution & launch" },
-    { heading: "## Team" },
-    { key: "Composition:", value: "Solo · part-time (building alongside a job for now)." },
+  /** What each of the four steps wrote in this run: one line per step, word for word. */
+  lines: [
     {
-      key: "Commitment:",
-      value: "Nights/weekends today; would go full-time on a real traction signal.",
+      file: "founder-profile.md",
+      rows: [{ key: "Target buyer:", value: "Agent / LLM builders" }],
     },
-    { heading: "## Background & expertise" },
-    { key: "Domains:", value: "AI / ML / agents; infrastructure & platform engineering." },
-    { key: "Track record:", value: "Has founded a company before." },
-  ] as ({ heading: string } | { key: string; value: string })[],
+    {
+      // market-research.md, IDEA-10, point 2 (demand signals) and the two sources the file lists for it.
+      file: "market-research.md",
+      quote:
+        "People already pay for the security slice: Contra prompt-injection audit from $349 (2 weeks); Fiverr retainers from $700/mo; a fixed ~$1,000 async pre-launch agent/MCP audit.",
+      sourcesLabel: "Sources:",
+      sources: ["Contra prompt-injection audit", "Agent/MCP Audit Sprint ($1k)"],
+    },
+    {
+      // scorecard.md, header.
+      file: "scorecard.md",
+      rows: [
+        {
+          key: "Composite =",
+          value: "0.40 × Desirability + 0.35 × Viability + 0.25 × Feasibility.",
+        },
+        {
+          key: "Gates:",
+          value: "Advance ≥ 7.5, Iterate 6.0–7.4, Park < 6.0. Thresholds not lowered.",
+        },
+      ],
+    },
+    {
+      // scorecard.md, the card of IDEA-10: the decision as the run wrote it.
+      file: "scorecard.md",
+      rows: [
+        { key: "Gate decision:", value: "Iterate" },
+        {
+          key: "Biggest unknown:",
+          value:
+            "Will builders pay for an automated critique, or does the empty self-serve space mean they trust only a human for a pre-launch audit?",
+        },
+      ],
+    },
+  ] as {
+    file: string;
+    rows?: { key: string; value: string }[];
+    quote?: string;
+    sourcesLabel?: string;
+    sources?: string[];
+  }[],
 };
